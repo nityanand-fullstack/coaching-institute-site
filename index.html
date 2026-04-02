@@ -1,0 +1,2308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="EduPath Coaching Centre – Premier coaching for Classes 9–12, NEET, JEE, and Government Exams. Expert faculty, proven results." />
+  <title>EduPath Coaching Centre</title>
+
+  <!-- =====================================================
+       GOOGLE FONTS
+  ====================================================== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- =====================================================
+       FONT AWESOME 6 (Icons)
+  ====================================================== -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    /* ====================================================
+       ROOT VARIABLES & RESET
+    ==================================================== */
+    :root {
+      --primary:        #1565C0;
+      --primary-dark:   #0D47A1;
+      --primary-deep:   #0a3880;
+      --primary-light:  #1976D2;
+      --accent:         #F57C00;
+      --accent-hover:   #E65100;
+      --gold:           #FFB300;
+      --white:          #FFFFFF;
+      --off-white:      #F8FAFF;
+      --light-bg:       #EEF2FF;
+      --border:         #DBEAFE;
+      --text-dark:      #0D1B2A;
+      --text-body:      #374151;
+      --text-muted:     #6B7280;
+      --shadow-sm:      0 2px 8px  rgba(13, 71, 161, 0.08);
+      --shadow-md:      0 4px 20px rgba(13, 71, 161, 0.12);
+      --shadow-lg:      0 8px 40px rgba(13, 71, 161, 0.18);
+      --shadow-xl:      0 16px 60px rgba(13, 71, 161, 0.22);
+      --gradient:       linear-gradient(135deg, #0a3880 0%, #1565C0 60%, #1976D2 100%);
+      --gradient-warm:  linear-gradient(135deg, #F57C00, #FFB300);
+      --font:           'Poppins', sans-serif;
+      --font-heading:   'Playfair Display', serif;
+      --radius-sm:      8px;
+      --radius-md:      12px;
+      --radius-lg:      20px;
+      --radius-xl:      30px;
+      --transition:     all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --nav-h:          72px;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--font);
+      color: var(--text-body);
+      background: var(--white);
+      overflow-x: hidden;
+      line-height: 1.7;
+    }
+    img  { max-width: 100%; display: block; }
+    a    { text-decoration: none; color: inherit; }
+    ul   { list-style: none; }
+    button { cursor: pointer; font-family: var(--font); }
+
+    /* ====================================================
+       UTILITY
+    ==================================================== */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .section-pad    { padding: 90px 0; }
+    .section-pad-sm { padding: 70px 0; }
+
+    /* Section header block */
+    .section-header { text-align: center; margin-bottom: 56px; }
+    .section-tag {
+      display: inline-block;
+      background: var(--light-bg);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 50px;
+      margin-bottom: 14px;
+    }
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: clamp(1.75rem, 3vw, 2.55rem);
+      color: var(--text-dark);
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+    .section-title span { color: var(--primary); }
+    .section-desc {
+      font-size: 0.97rem;
+      color: var(--text-muted);
+      max-width: 540px;
+      margin: 0 auto;
+    }
+    .divider {
+      width: 56px;
+      height: 4px;
+      background: var(--gradient);
+      border-radius: 4px;
+      margin: 16px auto 0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 30px;
+      border-radius: var(--radius-xl);
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: var(--transition);
+      border: 2px solid transparent;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--white);
+      border-color: var(--accent);
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(245, 124, 0, 0.4);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border-color: rgba(255, 255, 255, 0.7);
+    }
+    .btn-outline:hover {
+      background: var(--white);
+      color: var(--primary);
+      border-color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    /* Fade-in scroll animation */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+
+    /* ====================================================
+       1. NAVBAR
+    ==================================================== */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: var(--nav-h);
+      z-index: 1000;
+      transition: var(--transition);
+      background: transparent;
+    }
+    #navbar.scrolled {
+      background: var(--white);
+      box-shadow: 0 2px 24px rgba(13, 71, 161, 0.11);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: var(--nav-h);
+    }
+
+    /* Logo */
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-logo-icon {
+      width: 42px; height: 42px;
+      background: var(--gradient);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; color: var(--white);
+    }
+    .nav-logo-text { display: flex; flex-direction: column; line-height: 1.15; }
+    .nav-logo-text .lname   { font-size: 1.05rem; font-weight: 700; color: var(--white); transition: var(--transition); }
+    .nav-logo-text .lsub    { font-size: 0.63rem; color: rgba(255,255,255,0.7); letter-spacing: 1px; text-transform: uppercase; transition: var(--transition); }
+    #navbar.scrolled .nav-logo-text .lname { color: var(--primary-dark); }
+    #navbar.scrolled .nav-logo-text .lsub  { color: var(--text-muted); }
+
+    /* Desktop links */
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .nav-links a {
+      padding: 8px 15px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.9);
+      border-radius: 8px;
+      transition: var(--transition);
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 3px; left: 50%;
+      transform: translateX(-50%);
+      width: 0; height: 2px;
+      background: var(--accent);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+    .nav-links a:hover::after,
+    .nav-links a.active::after { width: 55%; }
+    #navbar.scrolled .nav-links a { color: var(--text-body); }
+    #navbar.scrolled .nav-links a:hover { color: var(--primary); }
+
+    /* CTA nav button */
+    .nav-cta {
+      background: var(--accent) !important;
+      color: var(--white) !important;
+      padding: 10px 22px !important;
+      border-radius: 50px !important;
+      margin-left: 8px;
+    }
+    .nav-cta:hover { background: var(--accent-hover) !important; transform: translateY(-1px); box-shadow: 0 4px 15px rgba(245,124,0,0.35); }
+    .nav-cta::after { display: none !important; }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      padding: 8px;
+      background: none;
+      border: none;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px; height: 2.5px;
+      background: var(--white);
+      border-radius: 3px;
+      transition: var(--transition);
+    }
+    #navbar.scrolled .hamburger span { background: var(--primary-dark); }
+    .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+    /* Mobile nav drawer */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: var(--nav-h); left: 0;
+      width: 100%;
+      background: var(--white);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+      padding: 16px 0 24px;
+      z-index: 999;
+      transform: translateY(-8px);
+      opacity: 0;
+      pointer-events: none;
+      transition: var(--transition);
+    }
+    .mobile-nav.open { transform: translateY(0); opacity: 1; pointer-events: all; }
+    .mobile-nav a {
+      display: block;
+      padding: 13px 28px;
+      color: var(--text-body);
+      font-weight: 500;
+      font-size: 0.95rem;
+      border-bottom: 1px solid var(--border);
+      transition: var(--transition);
+    }
+    .mobile-nav a:last-of-type { border-bottom: none; }
+    .mobile-nav a:hover { color: var(--primary); background: var(--light-bg); padding-left: 36px; }
+    .mob-cta {
+      display: block;
+      margin: 18px 28px 0;
+      padding: 13px 28px !important;
+      background: var(--accent) !important;
+      color: var(--white) !important;
+      border-radius: 50px;
+      font-weight: 600 !important;
+      text-align: center;
+      border-bottom: none !important;
+    }
+    .mob-cta:hover { background: var(--accent-hover) !important; padding-left: 28px !important; }
+
+
+    /* ====================================================
+       2. HERO SECTION
+    ==================================================== */
+    #home {
+      min-height: 100vh;
+      background: var(--gradient);
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    /* Decorative background shapes */
+    .hero-shapes { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+    .hs {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.04);
+    }
+    .hs-1 { width: 640px; height: 640px; top: -220px; right: -160px; }
+    .hs-2 { width: 420px; height: 420px; bottom: -120px; left: -100px; }
+    .hs-3 { width: 180px; height: 180px; top: 42%;  right: 22%; background: rgba(255,179,0,0.07); }
+    .hs-4 { width: 100px; height: 100px; top: 18%;  left: 32%;  background: rgba(255,255,255,0.06); }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      padding-top: var(--nav-h);
+      padding-bottom: 60px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 56px;
+      width: 100%;
+    }
+
+    /* Badge above heading */
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      padding: 8px 18px;
+      border-radius: 50px;
+      margin-bottom: 22px;
+      backdrop-filter: blur(10px);
+    }
+    .hero-heading {
+      font-family: var(--font-heading);
+      font-size: clamp(2.1rem, 4.5vw, 3.5rem);
+      color: var(--white);
+      line-height: 1.18;
+      margin-bottom: 20px;
+    }
+    .hero-heading .hl { color: var(--gold); }
+    .hero-tagline {
+      font-size: clamp(0.95rem, 1.4vw, 1.1rem);
+      color: rgba(255,255,255,0.8);
+      max-width: 480px;
+      margin-bottom: 34px;
+      line-height: 1.75;
+    }
+    .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 48px; }
+
+    /* Stats row inside hero */
+    .hero-stats {
+      display: flex;
+      gap: 36px;
+      padding-top: 36px;
+      border-top: 1px solid rgba(255,255,255,0.15);
+    }
+    .hstat-num {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1;
+    }
+    .hstat-num span { color: var(--gold); }
+    .hstat-lbl { font-size: 0.78rem; color: rgba(255,255,255,0.65); margin-top: 4px; }
+
+    /* Right side visual card */
+    .hero-visual { display: flex; justify-content: center; align-items: center; }
+    .hero-card-box {
+      position: relative;
+      width: 380px; height: 380px;
+    }
+    .hero-main-card {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: var(--radius-lg);
+      padding: 36px 28px;
+      text-align: center;
+      color: var(--white);
+      height: 100%;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .hero-main-card .mc-icon { font-size: 4.5rem; margin-bottom: 18px; }
+    .hero-main-card h3 { font-size: 1.4rem; font-weight: 700; margin-bottom: 8px; }
+    .hero-main-card p  { font-size: 0.88rem; opacity: 0.8; }
+
+    /* Floating info badges */
+    .fbadge {
+      position: absolute;
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 11px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: var(--shadow-lg);
+      animation: floatAnim 3s ease-in-out infinite;
+    }
+    .fbadge:nth-child(2) { top: 14px;  right: -36px; animation-delay: 0s; }
+    .fbadge:nth-child(3) { bottom: 50px; left: -44px; animation-delay: 1.5s; }
+    .fbadge:nth-child(4) { top: 50%;  right: -54px; animation-delay: 0.8s; transform: translateY(-50%); }
+    @keyframes floatAnim {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-10px); }
+    }
+    .fbadge:nth-child(4) { animation: floatAnim2 3s ease-in-out 0.8s infinite; }
+    @keyframes floatAnim2 {
+      0%, 100% { transform: translateY(-50%); }
+      50%       { transform: translateY(calc(-50% - 10px)); }
+    }
+    .fb-icon {
+      width: 34px; height: 34px;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.95rem;
+    }
+    .fb-icon.blue  { background: var(--light-bg); color: var(--primary); }
+    .fb-icon.gold  { background: #fff8e1; color: var(--gold); }
+    .fb-icon.green { background: #e8f5e9; color: #2e7d32; }
+    .fb-lbl { font-size: 0.68rem; color: var(--text-muted); }
+    .fb-val { font-size: 0.83rem; font-weight: 700; color: var(--text-dark); }
+
+
+    /* ====================================================
+       3. ABOUT SECTION
+    ==================================================== */
+    #about { background: var(--white); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: center;
+    }
+
+    /* Left – image */
+    .about-img-wrap { position: relative; }
+    .about-img-main {
+      width: 100%;
+      height: 480px;
+      object-fit: cover;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-xl);
+    }
+    .about-badge-box {
+      position: absolute;
+      bottom: -24px; right: -24px;
+      background: var(--gradient);
+      color: var(--white);
+      padding: 20px 28px;
+      border-radius: var(--radius-md);
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+    }
+    .about-badge-box .abb-num { font-size: 2.4rem; font-weight: 800; line-height: 1; display: block; }
+    .about-badge-box .abb-lbl { font-size: 0.74rem; opacity: 0.85; margin-top: 4px; }
+
+    /* Right – content */
+    .about-intro { font-size: 0.97rem; color: var(--text-body); margin-bottom: 24px; line-height: 1.85; }
+    .about-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 34px;
+    }
+    .afeature {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      background: var(--light-bg);
+      border-radius: var(--radius-sm);
+      border-left: 3px solid var(--primary);
+    }
+    .afeature i    { color: var(--primary); font-size: 0.95rem; }
+    .afeature span { font-size: 0.84rem; font-weight: 500; color: var(--text-body); }
+
+    /* Stats strip */
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      background: var(--gradient);
+      border-radius: var(--radius-md);
+      color: var(--white);
+      overflow: hidden;
+    }
+    .astat { text-align: center; padding: 24px 12px; border-right: 1px solid rgba(255,255,255,0.1); }
+    .astat:last-child { border-right: none; }
+    .astat .as-num { font-size: 2rem; font-weight: 800; color: var(--gold); display: block; line-height: 1; }
+    .astat .as-lbl { font-size: 0.76rem; opacity: 0.85; margin-top: 5px; }
+
+
+    /* ====================================================
+       4. COURSES SECTION
+    ==================================================== */
+    #courses { background: var(--off-white); }
+
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+      gap: 26px;
+    }
+    .course-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+      transition: var(--transition);
+    }
+    .course-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-xl); }
+
+    .course-header {
+      padding: 28px 26px 22px;
+      position: relative;
+    }
+    .course-header::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+    }
+    /* Color accents per card */
+    .cc-blue   .course-header::before { background: var(--gradient); }
+    .cc-orange .course-header::before { background: var(--gradient-warm); }
+    .cc-green  .course-header::before { background: linear-gradient(135deg, #1b5e20, #4caf50); }
+    .cc-purple .course-header::before { background: linear-gradient(135deg, #4a148c, #7b1fa2); }
+
+    .course-icon {
+      width: 54px; height: 54px;
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 16px;
+    }
+    .cc-blue   .course-icon { background: var(--light-bg); color: var(--primary); }
+    .cc-orange .course-icon { background: #fff3e0;         color: var(--accent); }
+    .cc-green  .course-icon { background: #e8f5e9;         color: #2e7d32; }
+    .cc-purple .course-icon { background: #f3e5f5;         color: #7b1fa2; }
+
+    .course-card h3 { font-size: 1.1rem; font-weight: 700; color: var(--text-dark); margin-bottom: 9px; }
+    .course-card > .course-header > p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.7; }
+
+    .course-body { padding: 0 26px 26px; }
+    .course-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 18px; }
+    .ctag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 20px;
+    }
+    .cc-blue   .ctag { background: var(--light-bg); color: var(--primary); }
+    .cc-orange .ctag { background: #fff3e0;         color: var(--accent); }
+    .cc-green  .ctag { background: #e8f5e9;         color: #2e7d32; }
+    .cc-purple .ctag { background: #f3e5f5;         color: #7b1fa2; }
+
+    .course-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+    .cc-blue   .course-link { color: var(--primary); }
+    .cc-orange .course-link { color: var(--accent); }
+    .cc-green  .course-link { color: #2e7d32; }
+    .cc-purple .course-link { color: #7b1fa2; }
+    .course-link:hover { gap: 12px; }
+
+
+    /* ====================================================
+       5. WHY CHOOSE US
+    ==================================================== */
+    #why {
+      background: var(--gradient);
+      position: relative;
+      overflow: hidden;
+    }
+    /* Subtle dot-grid texture */
+    #why::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    #why .section-tag  { background: rgba(255,255,255,0.12); color: var(--gold); }
+    #why .section-title { color: var(--white); }
+    #why .section-title span { color: var(--gold); }
+    #why .section-desc  { color: rgba(255,255,255,0.72); }
+    #why .divider       { background: var(--gold); }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 22px;
+      position: relative;
+      z-index: 1;
+    }
+    .why-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius-md);
+      padding: 32px 22px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+      transition: var(--transition);
+    }
+    .why-card:hover { background: rgba(255,255,255,0.14); transform: translateY(-6px); }
+    .why-icon {
+      width: 72px; height: 72px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem;
+      color: var(--gold);
+      margin: 0 auto 20px;
+      transition: var(--transition);
+    }
+    .why-card:hover .why-icon { background: var(--gold); color: var(--primary-dark); }
+    .why-card h3 { font-size: 0.98rem; font-weight: 700; color: var(--white); margin-bottom: 10px; }
+    .why-card p  { font-size: 0.82rem; color: rgba(255,255,255,0.7); line-height: 1.65; }
+
+
+    /* ====================================================
+       6. RESULTS & ACHIEVEMENTS
+    ==================================================== */
+    #results { background: var(--white); }
+
+    .results-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    /* Left – stat boxes + banner */
+    .result-boxes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+    .rbox {
+      background: var(--light-bg);
+      border-radius: var(--radius-md);
+      padding: 22px 18px;
+      text-align: center;
+      border-bottom: 3px solid var(--primary);
+      transition: var(--transition);
+    }
+    .rbox:hover { background: var(--gradient); }
+    .rbox:hover .rnum, .rbox:hover .rlbl { color: var(--white); }
+    .rbox:hover .rnum { color: var(--gold); }
+    .rnum { font-size: 2.1rem; font-weight: 800; color: var(--primary); display: block; line-height: 1; transition: var(--transition); }
+    .rlbl { font-size: 0.75rem; color: var(--text-muted); margin-top: 5px; transition: var(--transition); }
+
+    .results-banner {
+      background: var(--gradient);
+      border-radius: var(--radius-md);
+      padding: 26px;
+      color: var(--white);
+      text-align: center;
+    }
+    .results-banner i    { font-size: 2.4rem; color: var(--gold); margin-bottom: 12px; display: block; }
+    .results-banner h3   { font-size: 1.25rem; font-weight: 700; margin-bottom: 8px; }
+    .results-banner p    { font-size: 0.865rem; opacity: 0.85; line-height: 1.6; }
+
+    /* Right – toppers list */
+    .toppers-head {
+      font-size: 1.25rem; font-weight: 700; color: var(--text-dark);
+      margin-bottom: 22px; padding-bottom: 14px;
+      border-bottom: 2px solid var(--border);
+    }
+    .toppers-head i { color: var(--gold); margin-right: 8px; }
+    .topper-list { display: flex; flex-direction: column; gap: 14px; }
+    .topper-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 18px;
+      background: var(--off-white);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      transition: var(--transition);
+    }
+    .topper-card:hover { border-color: var(--primary-light); box-shadow: var(--shadow-sm); transform: translateX(4px); }
+    .trank {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.82rem; font-weight: 800;
+      flex-shrink: 0;
+    }
+    .rank-1 { background: linear-gradient(135deg, #ffd700, #ffb300); color: #4e3900; }
+    .rank-2 { background: linear-gradient(135deg, #b0bec5, #90a4ae); color: #fff; }
+    .rank-3 { background: linear-gradient(135deg, #cd7f32, #a0522d); color: #fff; }
+    .rank-n { background: var(--light-bg); color: var(--primary); }
+    .tname { font-size: 0.93rem; font-weight: 600; color: var(--text-dark); }
+    .tdetail { font-size: 0.76rem; color: var(--text-muted); }
+    .tscore {
+      margin-left: auto;
+      background: var(--gradient);
+      color: var(--white);
+      padding: 5px 12px;
+      border-radius: 50px;
+      font-size: 0.8rem; font-weight: 700;
+      white-space: nowrap;
+    }
+
+
+    /* ====================================================
+       7. GALLERY
+    ==================================================== */
+    #gallery { background: var(--off-white); }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(2, 200px);
+      gap: 14px;
+    }
+    .gitem {
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+    /* First item spans 2 cols + 2 rows */
+    .gitem:first-child { grid-column: span 2; grid-row: span 2; }
+    .gitem img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .gitem:hover img { transform: scale(1.07); }
+    .gitem-overlay {
+      position: absolute; inset: 0;
+      background: rgba(13, 71, 161, 0.5);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0;
+      transition: var(--transition);
+    }
+    .gitem:hover .gitem-overlay { opacity: 1; }
+    .gitem-overlay i { font-size: 2rem; color: var(--white); }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.93);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 90vw; max-height: 85vh; border-radius: var(--radius-sm); }
+    .lb-close {
+      position: absolute; top: 20px; right: 20px;
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: var(--white);
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: var(--transition);
+    }
+    .lb-close:hover { background: rgba(255,255,255,0.22); }
+
+
+    /* ====================================================
+       8. TESTIMONIALS
+    ==================================================== */
+    #testimonials { background: var(--white); }
+
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 26px;
+    }
+    .testi-card {
+      background: var(--off-white);
+      border-radius: var(--radius-md);
+      padding: 30px 26px;
+      border: 1px solid var(--border);
+      position: relative;
+      transition: var(--transition);
+    }
+    .testi-card:hover { box-shadow: var(--shadow-md); transform: translateY(-4px); }
+    .tq-icon {
+      font-size: 3rem; color: var(--primary-light);
+      opacity: 0.18; position: absolute; top: 18px; right: 22px;
+    }
+    .stars { display: flex; gap: 4px; margin-bottom: 14px; color: var(--gold); font-size: 0.88rem; }
+    .testi-card p { font-size: 0.9rem; color: var(--text-body); line-height: 1.8; margin-bottom: 22px; font-style: italic; }
+    .tauthor { display: flex; align-items: center; gap: 14px; }
+    .tavatar {
+      width: 46px; height: 46px;
+      border-radius: 50%;
+      background: var(--gradient);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--white); font-weight: 700; font-size: 1.05rem;
+      flex-shrink: 0;
+    }
+    .ta-name { font-weight: 700; font-size: 0.9rem; color: var(--text-dark); }
+    .ta-role { font-size: 0.75rem; color: var(--text-muted); }
+
+
+    /* ====================================================
+       9. CONTACT SECTION
+    ==================================================== */
+    #contact { background: var(--light-bg); }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    /* Left – info */
+    .contact-info h3 { font-size: 1.45rem; font-weight: 700; color: var(--text-dark); margin-bottom: 14px; }
+    .contact-info > p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 30px; line-height: 1.75; }
+    .cinfo-items { display: flex; flex-direction: column; gap: 18px; }
+    .cinfo-item { display: flex; align-items: flex-start; gap: 15px; }
+    .ci-icon {
+      width: 44px; height: 44px;
+      background: var(--gradient);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--white); font-size: 0.95rem; flex-shrink: 0;
+    }
+    .ci-lbl { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); margin-bottom: 2px; }
+    .ci-val { font-size: 0.93rem; font-weight: 600; color: var(--text-dark); line-height: 1.5; }
+
+    /* Right – form */
+    .form-wrap {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 38px;
+      box-shadow: var(--shadow-md);
+    }
+    .form-wrap h3 { font-size: 1.3rem; font-weight: 700; color: var(--text-dark); margin-bottom: 6px; }
+    .form-wrap > p { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 26px; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .fg { margin-bottom: 18px; }
+    .fg label {
+      display: block;
+      font-size: 0.8rem; font-weight: 600;
+      color: var(--text-body); margin-bottom: 6px;
+    }
+    .fg label span { color: #e53935; }
+    .fg input,
+    .fg select,
+    .fg textarea {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-family: var(--font);
+      font-size: 0.9rem;
+      color: var(--text-dark);
+      background: var(--off-white);
+      transition: var(--transition);
+      outline: none;
+    }
+    .fg input:focus,
+    .fg select:focus,
+    .fg textarea:focus {
+      border-color: var(--primary);
+      background: var(--white);
+      box-shadow: 0 0 0 3px rgba(21, 101, 192, 0.1);
+    }
+    .fg textarea { resize: vertical; min-height: 105px; }
+
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      background: var(--gradient);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius-xl);
+      font-size: 0.98rem; font-weight: 600;
+      transition: var(--transition);
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+    }
+    .submit-btn:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+    .form-note { font-size: 0.73rem; color: var(--text-muted); text-align: center; margin-top: 12px; }
+
+    #form-success,
+    #form-error {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem; font-weight: 500;
+      margin-top: 14px;
+    }
+    #form-success { background: #e8f5e9; color: #2e7d32; border: 1px solid #a5d6a7; }
+    #form-error   { background: #ffebee; color: #c62828; border: 1px solid #ef9a9a; }
+
+
+    /* ====================================================
+       10. MAP
+    ==================================================== */
+    #map-section { background: var(--white); padding: 0; }
+    .map-wrap { width: 100%; height: 400px; }
+    .map-wrap iframe { width: 100%; height: 100%; border: none; display: block; }
+
+
+    /* ====================================================
+       11. FOOTER
+    ==================================================== */
+    footer { background: #091527; color: rgba(255,255,255,0.72); }
+    .footer-top {
+      padding: 68px 0 48px;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 48px;
+    }
+
+    /* Brand column */
+    .f-brand-logo { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .f-logo-icon  {
+      width: 42px; height: 42px;
+      background: var(--gradient);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.15rem; color: var(--white);
+    }
+    .f-lname { font-size: 1.05rem; font-weight: 700; color: var(--white); }
+    .f-lsub  { font-size: 0.62rem; color: rgba(255,255,255,0.48); letter-spacing: 1px; }
+    .footer-brand p { font-size: 0.86rem; line-height: 1.8; margin-bottom: 22px; }
+
+    .social-links { display: flex; gap: 9px; }
+    .slink {
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.1);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.68);
+      font-size: 0.88rem;
+      transition: var(--transition);
+    }
+    .slink:hover { background: var(--primary); border-color: var(--primary); color: var(--white); }
+
+    /* Link columns */
+    .fcol h4 {
+      font-size: 0.97rem; font-weight: 700; color: var(--white);
+      margin-bottom: 18px; padding-bottom: 10px;
+      border-bottom: 2px solid rgba(255,255,255,0.07);
+    }
+    .flinks { display: flex; flex-direction: column; gap: 10px; }
+    .flinks a {
+      font-size: 0.855rem;
+      color: rgba(255,255,255,0.62);
+      display: flex; align-items: center; gap: 8px;
+      transition: var(--transition);
+    }
+    .flinks a i { font-size: 0.68rem; color: var(--primary-light); }
+    .flinks a:hover { color: var(--white); padding-left: 4px; }
+
+    /* Contact column */
+    .fcontact-items { display: flex; flex-direction: column; gap: 13px; }
+    .fci { display: flex; align-items: flex-start; gap: 11px; }
+    .fci i { color: var(--primary-light); margin-top: 3px; font-size: 0.88rem; flex-shrink: 0; }
+    .fci span { font-size: 0.83rem; line-height: 1.55; }
+
+    /* Footer bottom */
+    .footer-bottom {
+      padding: 20px 0;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px;
+    }
+    .footer-bottom p { font-size: 0.79rem; }
+    .fb-links { display: flex; gap: 20px; }
+    .fb-links a { font-size: 0.76rem; color: rgba(255,255,255,0.45); transition: var(--transition); }
+    .fb-links a:hover { color: var(--white); }
+
+
+    /* ====================================================
+       WHATSAPP FLOATING BUTTON
+    ==================================================== */
+    .wa-float {
+      position: fixed;
+      bottom: 28px; right: 28px;
+      z-index: 990;
+      width: 58px; height: 58px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.75rem;
+      color: var(--white);
+      box-shadow: 0 4px 20px rgba(37, 211, 102, 0.5);
+      transition: var(--transition);
+      animation: waPulse 2.5s infinite;
+    }
+    .wa-float:hover { background: #128C7E; transform: scale(1.1); }
+    @keyframes waPulse {
+      0%   { box-shadow: 0 0 0 0   rgba(37, 211, 102, 0.5); }
+      70%  { box-shadow: 0 0 0 16px rgba(37, 211, 102, 0); }
+      100% { box-shadow: 0 0 0 0   rgba(37, 211, 102, 0); }
+    }
+    .wa-tip {
+      position: absolute;
+      right: 68px;
+      background: var(--text-dark);
+      color: var(--white);
+      font-size: 0.76rem;
+      padding: 6px 12px;
+      border-radius: 6px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: var(--transition);
+      font-family: var(--font);
+    }
+    .wa-float:hover .wa-tip { opacity: 1; }
+
+    /* Back-to-top */
+    .btt-btn {
+      position: fixed;
+      bottom: 28px; left: 28px;
+      z-index: 990;
+      width: 44px; height: 44px;
+      background: var(--primary);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--white);
+      font-size: 0.95rem;
+      border: none;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: var(--transition);
+    }
+    .btt-btn.show  { opacity: 1; transform: translateY(0); }
+    .btt-btn:hover { background: var(--primary-dark); transform: translateY(-3px); }
+
+
+    /* ====================================================
+       RESPONSIVE BREAKPOINTS
+    ==================================================== */
+    @media (max-width: 1024px) {
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+      .hero-card-box { width: 310px; height: 310px; }
+      .fbadge:nth-child(4) { display: none; }
+    }
+
+    @media (max-width: 768px) {
+      :root { --nav-h: 64px; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .mobile-nav { display: block; }
+
+      /* Hero */
+      .hero-content { grid-template-columns: 1fr; text-align: center; padding-bottom: 50px; gap: 0; }
+      .hero-visual  { display: none; }
+      .hero-btns    { justify-content: center; }
+      .hero-stats   { justify-content: center; }
+      .hero-tagline { margin: 0 auto 34px; }
+
+      /* About */
+      .about-grid { grid-template-columns: 1fr; gap: 48px; }
+      .about-img-wrap { max-width: 480px; margin: 0 auto; }
+      .about-badge-box { bottom: -16px; right: 16px; }
+
+      /* Results */
+      .results-layout { grid-template-columns: 1fr; gap: 40px; }
+
+      /* Contact */
+      .contact-layout { grid-template-columns: 1fr; gap: 40px; }
+
+      /* Gallery */
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: auto;
+      }
+      .gitem:first-child { grid-column: span 2; grid-row: span 1; height: 200px; }
+
+      /* Footer */
+      .footer-top { grid-template-columns: 1fr; gap: 34px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+
+      /* Form */
+      .form-row { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .section-pad { padding: 60px 0; }
+      .hero-btns  { flex-direction: column; align-items: center; }
+      .hero-stats { gap: 24px; }
+      .about-features { grid-template-columns: 1fr; }
+      .about-stats    { grid-template-columns: 1fr; }
+      .astat { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); }
+      .result-boxes   { grid-template-columns: 1fr 1fr; }
+      .form-wrap { padding: 26px 18px; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gitem:first-child { grid-column: span 1; }
+      .testi-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===========================================================
+     1. NAVBAR
+=========================================================== -->
+<nav id="navbar" role="navigation" aria-label="Main navigation">
+  <div class="container">
+    <div class="nav-inner">
+
+      <!-- Logo -->
+      <a href="#home" class="nav-logo" aria-label="EduPath Home">
+        <div class="nav-logo-icon"><i class="fas fa-graduation-cap"></i></div>
+        <div class="nav-logo-text">
+          <span class="lname">EduPath</span>
+          <span class="lsub">Coaching Centre</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <ul class="nav-links" role="list">
+        <li><a href="#home"         class="active">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#courses">Courses</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#contact" class="nav-cta">Enroll Now</a></li>
+      </ul>
+
+      <!-- Hamburger (mobile) -->
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Navigation Drawer -->
+<nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+  <a href="#home"         onclick="closeMobileNav()">Home</a>
+  <a href="#about"        onclick="closeMobileNav()">About</a>
+  <a href="#courses"      onclick="closeMobileNav()">Courses</a>
+  <a href="#gallery"      onclick="closeMobileNav()">Gallery</a>
+  <a href="#contact"      onclick="closeMobileNav()">Contact</a>
+  <a href="#contact" class="mob-cta" onclick="closeMobileNav()">Enroll Now &rarr;</a>
+</nav>
+
+
+<!-- ===========================================================
+     2. HERO SECTION
+=========================================================== -->
+<section id="home" aria-label="Hero">
+  <!-- Decorative background shapes -->
+  <div class="hero-shapes" aria-hidden="true">
+    <div class="hs hs-1"></div>
+    <div class="hs hs-2"></div>
+    <div class="hs hs-3"></div>
+    <div class="hs hs-4"></div>
+  </div>
+
+  <div class="container">
+    <div class="hero-content">
+
+      <!-- Left: Text Content -->
+      <div class="hero-text fade-in">
+        <div class="hero-badge">
+          <i class="fas fa-star" aria-hidden="true"></i>
+          Trusted by 2,000+ Students
+        </div>
+
+        <h1 class="hero-heading">
+          Unlock Your<br>
+          <span class="hl">True Potential</span><br>
+          with EduPath
+        </h1>
+
+        <p class="hero-tagline">
+          Premier coaching for Classes 9–12, NEET, JEE, and Government Exams.
+          Expert faculty, proven results, and a learning environment built for success.
+        </p>
+
+        <div class="hero-btns">
+          <!-- Scrolls to Contact form -->
+          <a href="#contact" class="btn btn-primary">
+            <i class="fas fa-rocket" aria-hidden="true"></i> Enroll Now
+          </a>
+          <!-- Direct call link — replace number -->
+          <a href="tel:+919876543210" class="btn btn-outline">
+            <i class="fas fa-phone" aria-hidden="true"></i> Call Now
+          </a>
+        </div>
+
+        <!-- Quick stats -->
+        <div class="hero-stats">
+          <div>
+            <div class="hstat-num">12<span>+</span></div>
+            <div class="hstat-lbl">Years Experience</div>
+          </div>
+          <div>
+            <div class="hstat-num">98<span>%</span></div>
+            <div class="hstat-lbl">Success Rate</div>
+          </div>
+          <div>
+            <div class="hstat-num">2K<span>+</span></div>
+            <div class="hstat-lbl">Students Trained</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Glass card + floating badges (desktop only) -->
+      <div class="hero-visual fade-in" style="transition-delay:.2s" aria-hidden="true">
+        <div class="hero-card-box">
+          <div class="hero-main-card">
+            <div class="mc-icon">🎓</div>
+            <h3>EduPath Coaching</h3>
+            <p>Excellence in Education Since 2012</p>
+          </div>
+
+          <!-- Floating info badges -->
+          <div class="fbadge">
+            <div class="fb-icon blue"><i class="fas fa-medal"></i></div>
+            <div>
+              <div class="fb-lbl">Top Rank</div>
+              <div class="fb-val">NEET 2024</div>
+            </div>
+          </div>
+          <div class="fbadge">
+            <div class="fb-icon gold"><i class="fas fa-star"></i></div>
+            <div>
+              <div class="fb-lbl">Success Rate</div>
+              <div class="fb-val">98% Results</div>
+            </div>
+          </div>
+          <div class="fbadge">
+            <div class="fb-icon green"><i class="fas fa-users"></i></div>
+            <div>
+              <div class="fb-lbl">Batch Size</div>
+              <div class="fb-val">Max 30 Students</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ===========================================================
+     3. ABOUT SECTION
+=========================================================== -->
+<section id="about" class="section-pad" aria-labelledby="about-title">
+  <div class="container">
+    <div class="about-grid">
+
+      <!-- Image Side -->
+      <div class="about-img-wrap fade-in">
+        <!--
+          Replace this src with your actual image URL or path.
+          Recommended size: 600×480 pixels.
+        -->
+        <img
+          src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=700&q=80"
+          alt="Students learning at EduPath Coaching Centre"
+          class="about-img-main"
+          loading="lazy"
+        />
+        <div class="about-badge-box" aria-hidden="true">
+          <span class="abb-num">12+</span>
+          <div class="abb-lbl">Years of Excellence</div>
+        </div>
+      </div>
+
+      <!-- Content Side -->
+      <div class="fade-in" style="transition-delay:.15s">
+        <div class="section-header" style="text-align:left; margin-bottom:26px;">
+          <span class="section-tag">About Us</span>
+          <h2 class="section-title" id="about-title">
+            Shaping Futures with<br><span>Quality Education</span>
+          </h2>
+        </div>
+
+        <p class="about-intro">
+          EduPath Coaching Centre has been a beacon of academic excellence since 2012.
+          We nurture students with the knowledge, skills, and confidence needed to excel
+          in competitive exams and beyond. Our structured curriculum, experienced faculty,
+          and student-first philosophy have made us the most trusted coaching institute
+          in the region.
+        </p>
+
+        <div class="about-features">
+          <div class="afeature"><i class="fas fa-check-circle"></i><span>Expert Faculty Team</span></div>
+          <div class="afeature"><i class="fas fa-check-circle"></i><span>Modern Study Material</span></div>
+          <div class="afeature"><i class="fas fa-check-circle"></i><span>Regular Mock Tests</span></div>
+          <div class="afeature"><i class="fas fa-check-circle"></i><span>Personalized Doubt Sessions</span></div>
+          <div class="afeature"><i class="fas fa-check-circle"></i><span>Digital Learning Resources</span></div>
+          <div class="afeature"><i class="fas fa-check-circle"></i><span>Parent Progress Reports</span></div>
+        </div>
+
+        <!-- Animated stats strip -->
+        <div class="about-stats">
+          <div class="astat">
+            <span class="as-num" data-target="2000" data-suffix="+">0</span>
+            <div class="as-lbl">Students Trained</div>
+          </div>
+          <div class="astat">
+            <span class="as-num" data-target="98" data-suffix="%">0</span>
+            <div class="as-lbl">Success Rate</div>
+          </div>
+          <div class="astat">
+            <span class="as-num" data-target="150" data-suffix="+">0</span>
+            <div class="as-lbl">Top Rankers</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ===========================================================
+     4. COURSES SECTION
+=========================================================== -->
+<section id="courses" class="section-pad" aria-labelledby="courses-title">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-tag">What We Offer</span>
+      <h2 class="section-title" id="courses-title">Our <span>Courses</span></h2>
+      <p class="section-desc">Comprehensive coaching programs designed to meet every student's academic needs and career aspirations.</p>
+      <div class="divider"></div>
+    </div>
+
+    <div class="courses-grid">
+
+      <!-- Course 1 – Class 9-10 -->
+      <div class="course-card cc-blue fade-in">
+        <div class="course-header">
+          <div class="course-icon"><i class="fas fa-book-open" aria-hidden="true"></i></div>
+          <h3>Class 9 – 10 Foundation</h3>
+          <p>Strong foundation in Science, Mathematics, Social Science, and English for board exam success and future entrance prep.</p>
+        </div>
+        <div class="course-body">
+          <div class="course-tags">
+            <span class="ctag">Science</span>
+            <span class="ctag">Mathematics</span>
+            <span class="ctag">English</span>
+            <span class="ctag">SST</span>
+          </div>
+          <a href="#contact" class="course-link">Enroll Now <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <!-- Course 2 – Class 11-12 -->
+      <div class="course-card cc-orange fade-in" style="transition-delay:.1s">
+        <div class="course-header">
+          <div class="course-icon"><i class="fas fa-flask" aria-hidden="true"></i></div>
+          <h3>Class 11 – 12 Senior</h3>
+          <p>Advanced coaching in Physics, Chemistry, Biology, and Mathematics for board exams and entrance exam preparation.</p>
+        </div>
+        <div class="course-body">
+          <div class="course-tags">
+            <span class="ctag">Physics</span>
+            <span class="ctag">Chemistry</span>
+            <span class="ctag">Biology</span>
+            <span class="ctag">Maths</span>
+          </div>
+          <a href="#contact" class="course-link">Enroll Now <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <!-- Course 3 – NEET / JEE -->
+      <div class="course-card cc-green fade-in" style="transition-delay:.2s">
+        <div class="course-header">
+          <div class="course-icon"><i class="fas fa-dna" aria-hidden="true"></i></div>
+          <h3>NEET / JEE Preparation</h3>
+          <p>Intensive coaching for medical and engineering entrance exams with regular tests and dedicated doubt-clearing sessions.</p>
+        </div>
+        <div class="course-body">
+          <div class="course-tags">
+            <span class="ctag">NEET</span>
+            <span class="ctag">JEE Main</span>
+            <span class="ctag">JEE Advanced</span>
+            <span class="ctag">Mock Tests</span>
+          </div>
+          <a href="#contact" class="course-link">Enroll Now <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <!-- Course 4 – Government Exams -->
+      <div class="course-card cc-purple fade-in" style="transition-delay:.3s">
+        <div class="course-header">
+          <div class="course-icon"><i class="fas fa-landmark" aria-hidden="true"></i></div>
+          <h3>Government Exam Prep</h3>
+          <p>Focused preparation for SSC, Banking, Railways, Police, and other government competitive examinations.</p>
+        </div>
+        <div class="course-body">
+          <div class="course-tags">
+            <span class="ctag">SSC</span>
+            <span class="ctag">Banking</span>
+            <span class="ctag">Railways</span>
+            <span class="ctag">Police</span>
+          </div>
+          <a href="#contact" class="course-link">Enroll Now <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ===========================================================
+     5. WHY CHOOSE US
+=========================================================== -->
+<section id="why" class="section-pad" aria-labelledby="why-title">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-tag">Our Advantage</span>
+      <h2 class="section-title" id="why-title">Why Choose <span>EduPath?</span></h2>
+      <p class="section-desc">We go beyond textbooks to build confident, capable, and career-ready students.</p>
+      <div class="divider"></div>
+    </div>
+
+    <div class="why-grid">
+
+      <div class="why-card fade-in">
+        <div class="why-icon"><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i></div>
+        <h3>Experienced Teachers</h3>
+        <p>Our faculty brings 10–20 years of teaching expertise, ensuring clarity and depth in every concept.</p>
+      </div>
+
+      <div class="why-card fade-in" style="transition-delay:.1s">
+        <div class="why-icon"><i class="fas fa-clipboard-list" aria-hidden="true"></i></div>
+        <h3>Weekly Tests</h3>
+        <p>Regular assessments track progress, identify weak areas, and prepare students for actual exam pressure.</p>
+      </div>
+
+      <div class="why-card fade-in" style="transition-delay:.2s">
+        <div class="why-icon"><i class="fas fa-book" aria-hidden="true"></i></div>
+        <h3>Study Material</h3>
+        <p>Curated, comprehensive study material crafted by experts and updated with the latest exam patterns.</p>
+      </div>
+
+      <div class="why-card fade-in" style="transition-delay:.3s">
+        <div class="why-icon"><i class="fas fa-comments" aria-hidden="true"></i></div>
+        <h3>Doubt Sessions</h3>
+        <p>Dedicated doubt-clearing classes ensure no concept is left unclear, keeping students confident always.</p>
+      </div>
+
+      <div class="why-card fade-in" style="transition-delay:.4s">
+        <div class="why-icon"><i class="fas fa-trophy" aria-hidden="true"></i></div>
+        <h3>Result-Oriented</h3>
+        <p>Our teaching methodology is designed around achieving measurable results and top rankings consistently.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ===========================================================
+     6. RESULTS & ACHIEVEMENTS
+=========================================================== -->
+<section id="results" class="section-pad" aria-labelledby="results-title">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-tag">Our Achievements</span>
+      <h2 class="section-title" id="results-title">Results &amp; <span>Toppers</span></h2>
+      <p class="section-desc">Our students consistently secure top ranks across all major examinations year after year.</p>
+      <div class="divider"></div>
+    </div>
+
+    <div class="results-layout">
+
+      <!-- Left: Stats + Banner -->
+      <div class="fade-in">
+        <div class="result-boxes">
+          <div class="rbox">
+            <span class="rnum" data-target="98" data-suffix="%">0</span>
+            <div class="rlbl">Board Pass %</div>
+          </div>
+          <div class="rbox">
+            <span class="rnum" data-target="150" data-suffix="+">0</span>
+            <div class="rlbl">NEET Qualifiers</div>
+          </div>
+          <div class="rbox">
+            <span class="rnum" data-target="80" data-suffix="+">0</span>
+            <div class="rlbl">JEE Qualifiers</div>
+          </div>
+          <div class="rbox">
+            <span class="rnum" data-target="200" data-suffix="+">0</span>
+            <div class="rlbl">Govt Jobs Secured</div>
+          </div>
+        </div>
+
+        <div class="results-banner">
+          <i class="fas fa-award" aria-hidden="true"></i>
+          <h3>Award-Winning Institution</h3>
+          <p>Recognized as the Best Coaching Centre in the district for 3 consecutive years by the State Education Board.</p>
+        </div>
+      </div>
+
+      <!-- Right: Toppers List -->
+      <div class="fade-in" style="transition-delay:.15s">
+        <p class="toppers-head"><i class="fas fa-medal" aria-hidden="true"></i>Our Star Toppers 2024</p>
+        <div class="topper-list">
+
+          <div class="topper-card">
+            <div class="trank rank-1">1</div>
+            <div>
+              <div class="tname">Priya Sharma</div>
+              <div class="tdetail">NEET 2024 &bull; All India Rank 48</div>
+            </div>
+            <div class="tscore">720 / 720</div>
+          </div>
+
+          <div class="topper-card">
+            <div class="trank rank-2">2</div>
+            <div>
+              <div class="tname">Arjun Mehta</div>
+              <div class="tdetail">JEE Advanced 2024 &bull; AIR 312</div>
+            </div>
+            <div class="tscore">336 / 360</div>
+          </div>
+
+          <div class="topper-card">
+            <div class="trank rank-3">3</div>
+            <div>
+              <div class="tname">Sneha Patel</div>
+              <div class="tdetail">Class 12 Boards &bull; CBSE</div>
+            </div>
+            <div class="tscore">98.8 %</div>
+          </div>
+
+          <div class="topper-card">
+            <div class="trank rank-n">4</div>
+            <div>
+              <div class="tname">Rahul Verma</div>
+              <div class="tdetail">SSC CGL 2024 &bull; Rank 15</div>
+            </div>
+            <div class="tscore">194 / 200</div>
+          </div>
+
+          <div class="topper-card">
+            <div class="trank rank-n">5</div>
+            <div>
+              <div class="tname">Kavya Nair</div>
+              <div class="tdetail">NEET 2024 &bull; AIR 245</div>
+            </div>
+            <div class="tscore">715 / 720</div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ===========================================================
+     7. GALLERY SECTION
+=========================================================== -->
+<section id="gallery" class="section-pad" aria-labelledby="gallery-title">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-tag">Campus Life</span>
+      <h2 class="section-title" id="gallery-title">Our <span>Gallery</span></h2>
+      <p class="section-desc">Glimpses of our vibrant campus, classes, events, and student achievements.</p>
+      <div class="divider"></div>
+    </div>
+
+    <!--
+      GALLERY IMAGES:
+      Replace the src URLs below with your own photos.
+      Recommended: use images that are 800×600 px or larger.
+      The first image is displayed double-size (hero image of gallery).
+    -->
+    <div class="gallery-grid fade-in">
+
+      <div class="gitem">
+        <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=800&q=80" alt="Classroom at EduPath" loading="lazy" />
+        <div class="gitem-overlay"><i class="fas fa-expand" aria-hidden="true"></i></div>
+      </div>
+
+      <div class="gitem">
+        <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=500&q=80" alt="Students studying together" loading="lazy" />
+        <div class="gitem-overlay"><i class="fas fa-expand" aria-hidden="true"></i></div>
+      </div>
+
+      <div class="gitem">
+        <img src="https://images.unsplash.com/photo-1588072432836-e10032774350?w=500&q=80" alt="Lab session" loading="lazy" />
+        <div class="gitem-overlay"><i class="fas fa-expand" aria-hidden="true"></i></div>
+      </div>
+
+      <div class="gitem">
+        <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=500&q=80" alt="Books and study material" loading="lazy" />
+        <div class="gitem-overlay"><i class="fas fa-expand" aria-hidden="true"></i></div>
+      </div>
+
+      <div class="gitem">
+        <img src="https://images.unsplash.com/photo-1606761568499-6d2451b23c66?w=500&q=80" alt="Mock test in progress" loading="lazy" />
+        <div class="gitem-overlay"><i class="fas fa-expand" aria-hidden="true"></i></div>
+      </div>
+
+      <div class="gitem">
+        <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=500&q=80" alt="Group study session" loading="lazy" />
+        <div class="gitem-overlay"><i class="fas fa-expand" aria-hidden="true"></i></div>
+      </div>
+
+      <div class="gitem">
+        <img src="https://images.unsplash.com/photo-1546410531-bb4caa6b424d?w=500&q=80" alt="Student achievement celebration" loading="lazy" />
+        <div class="gitem-overlay"><i class="fas fa-expand" aria-hidden="true"></i></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox modal for gallery -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button class="lb-close" id="lbClose" aria-label="Close image viewer">
+    <i class="fas fa-times" aria-hidden="true"></i>
+  </button>
+  <img id="lbImg" src="" alt="Gallery full-size image" />
+</div>
+
+
+<!-- ===========================================================
+     8. TESTIMONIALS SECTION
+=========================================================== -->
+<section id="testimonials" class="section-pad" aria-labelledby="testi-title">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-tag">Student Stories</span>
+      <h2 class="section-title" id="testi-title">What Our <span>Students Say</span></h2>
+      <p class="section-desc">Real experiences from students and parents who trusted EduPath for their academic journey.</p>
+      <div class="divider"></div>
+    </div>
+
+    <div class="testi-grid">
+
+      <!-- Testimonial 1 -->
+      <div class="testi-card fade-in">
+        <div class="tq-icon" aria-hidden="true"><i class="fas fa-quote-right"></i></div>
+        <div class="stars" aria-label="5 out of 5 stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          <i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <p>"EduPath transformed my academic journey. The teachers don't just teach — they inspire. I cracked NEET in my very first attempt with an All India Rank of 48. It wouldn't have been possible without this institute."</p>
+        <div class="tauthor">
+          <div class="tavatar">PS</div>
+          <div>
+            <div class="ta-name">Priya Sharma</div>
+            <div class="ta-role">NEET 2024 Topper &bull; AIR 48</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial 2 -->
+      <div class="testi-card fade-in" style="transition-delay:.1s">
+        <div class="tq-icon" aria-hidden="true"><i class="fas fa-quote-right"></i></div>
+        <div class="stars" aria-label="5 out of 5 stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          <i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <p>"As a parent, I was worried about my son's JEE preparation. EduPath's structured curriculum, dedicated faculty, and regular parent meetings gave me complete confidence. He secured AIR 312 in JEE Advanced!"</p>
+        <div class="tauthor">
+          <div class="tavatar" style="background:var(--gradient-warm)">RM</div>
+          <div>
+            <div class="ta-name">Rakesh Mehta</div>
+            <div class="ta-role">Parent of Arjun Mehta &bull; JEE 2024</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial 3 -->
+      <div class="testi-card fade-in" style="transition-delay:.2s">
+        <div class="tq-icon" aria-hidden="true"><i class="fas fa-quote-right"></i></div>
+        <div class="stars" aria-label="4.5 out of 5 stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          <i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+        </div>
+        <p>"I had tried other institutes before, but EduPath's personalized attention and doubt sessions made all the difference. The study material and weekly tests are exceptional. I scored 98.8% in my boards!"</p>
+        <div class="tauthor">
+          <div class="tavatar" style="background:linear-gradient(135deg,#1b5e20,#4caf50)">SP</div>
+          <div>
+            <div class="ta-name">Sneha Patel</div>
+            <div class="ta-role">Class 12 Board Topper &bull; 98.8%</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ===========================================================
+     9. CONTACT SECTION (with Google Sheets integration)
+=========================================================== -->
+<section id="contact" class="section-pad" aria-labelledby="contact-title">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-tag">Get In Touch</span>
+      <h2 class="section-title" id="contact-title">Start Your <span>Journey Today</span></h2>
+      <p class="section-desc">Fill the form and our counsellor will reach out within 24 hours. Free consultation for all new enquiries!</p>
+      <div class="divider"></div>
+    </div>
+
+    <div class="contact-layout">
+
+      <!-- Left: Contact Info -->
+      <div class="contact-info fade-in">
+        <h3>Contact Information</h3>
+        <p>Reach out through any channel below. We are happy to help with admissions, course details, and fee structure.</p>
+
+        <div class="cinfo-items">
+
+          <div class="cinfo-item">
+            <div class="ci-icon"><i class="fas fa-map-marker-alt" aria-hidden="true"></i></div>
+            <div>
+              <div class="ci-lbl">Address</div>
+              <div class="ci-val">123 Knowledge Lane, Near City Mall,<br>Main Market, Your City – 400001</div>
+            </div>
+          </div>
+
+          <div class="cinfo-item">
+            <div class="ci-icon"><i class="fas fa-phone-alt" aria-hidden="true"></i></div>
+            <div>
+              <div class="ci-lbl">Phone / WhatsApp</div>
+              <div class="ci-val">
+                <a href="tel:+919876543210" style="color:inherit">+91 98765 43210</a><br>
+                <a href="tel:+919123456789" style="color:inherit">+91 91234 56789</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="cinfo-item">
+            <div class="ci-icon"><i class="fas fa-envelope" aria-hidden="true"></i></div>
+            <div>
+              <div class="ci-lbl">Email</div>
+              <div class="ci-val">
+                <a href="mailto:info@edupathcoaching.com" style="color:inherit">info@edupathcoaching.com</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="cinfo-item">
+            <div class="ci-icon"><i class="fas fa-clock" aria-hidden="true"></i></div>
+            <div>
+              <div class="ci-lbl">Timings</div>
+              <div class="ci-val">Mon – Sat: 7:00 AM – 9:00 PM<br>Sunday: 9:00 AM – 1:00 PM</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Right: Enquiry Form -->
+      <div class="form-wrap fade-in" style="transition-delay:.15s">
+        <h3>Admission Enquiry Form</h3>
+        <p>Free counselling session for all new enquiries!</p>
+
+        <!--
+          GOOGLE SHEETS SETUP INSTRUCTIONS:
+          ────────────────────────────────────
+          1. Open your Google Sheet.
+          2. Go to Extensions > Apps Script and paste the following code:
+
+             function doPost(e) {
+               const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+               const d = e.parameter;
+               sheet.appendRow([
+                 new Date(), d.name, d.phone, d.email, d.class, d.message
+               ]);
+               return ContentService
+                 .createTextOutput(JSON.stringify({ status: 'success' }))
+                 .setMimeType(ContentService.MimeType.JSON);
+             }
+
+          3. Click Deploy > New deployment > Select type: Web App.
+          4. Set "Execute as" = Me, "Who has access" = Anyone.
+          5. Click Deploy and copy the Web App URL.
+          6. Paste that URL as the value of GOOGLE_SCRIPT_URL
+             in the <script> section below (search for the variable name).
+        -->
+        <form id="contactForm" novalidate>
+
+          <div class="form-row">
+            <div class="fg">
+              <label for="fname">Full Name <span>*</span></label>
+              <input type="text" id="fname" name="name" placeholder="Enter your full name" required autocomplete="name" />
+            </div>
+            <div class="fg">
+              <label for="fphone">Phone Number <span>*</span></label>
+              <input type="tel" id="fphone" name="phone" placeholder="+91 XXXXX XXXXX" required autocomplete="tel" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="fg">
+              <label for="fclass">Class / Course <span>*</span></label>
+              <select id="fclass" name="class" required>
+                <option value="" disabled selected>Select a course</option>
+                <option value="Class 9">Class 9</option>
+                <option value="Class 10">Class 10</option>
+                <option value="Class 11">Class 11</option>
+                <option value="Class 12">Class 12</option>
+                <option value="NEET">NEET Preparation</option>
+                <option value="JEE">JEE Preparation</option>
+                <option value="Government Exams">Government Exams</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label for="femail">Email Address</label>
+              <input type="email" id="femail" name="email" placeholder="your@email.com" autocomplete="email" />
+            </div>
+          </div>
+
+          <div class="fg">
+            <label for="fmessage">Message / Query</label>
+            <textarea id="fmessage" name="message" placeholder="Tell us your requirements, questions, or anything you'd like to know..."></textarea>
+          </div>
+
+          <button type="submit" class="submit-btn" id="submitBtn">
+            <i class="fas fa-paper-plane" aria-hidden="true"></i>
+            <span>Send Enquiry</span>
+          </button>
+
+          <p class="form-note">
+            <i class="fas fa-shield-alt" aria-hidden="true"></i>
+            Your information is 100% safe and will never be shared with third parties.
+          </p>
+
+          <!-- Feedback messages (shown/hidden via JS) -->
+          <div id="form-success" role="alert">
+            <i class="fas fa-check-circle" aria-hidden="true"></i>
+            Thank you! Your enquiry has been submitted. We'll contact you within 24 hours.
+          </div>
+          <div id="form-error" role="alert">
+            <i class="fas fa-exclamation-circle" aria-hidden="true"></i>
+            <span id="error-text">Something went wrong. Please try again or call us directly.</span>
+          </div>
+
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ===========================================================
+     10. GOOGLE MAP EMBED
+=========================================================== -->
+<section id="map-section" aria-label="Location map">
+  <div class="map-wrap">
+    <!--
+      HOW TO EMBED YOUR OWN MAP:
+      1. Go to https://maps.google.com
+      2. Search for your coaching centre's address
+      3. Click "Share" > "Embed a map"
+      4. Copy the full <iframe> tag Google gives you
+      5. Replace the iframe below with yours (keep the map-wrap div)
+    -->
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d241317.11609823057!2d72.74109995709657!3d19.08219783958221!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c8c476d90759%3A0x9f74c504bf3b9e7c!2sMumbai%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1700000000000"
+      allowfullscreen=""
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="EduPath Coaching Centre Location"
+    ></iframe>
+  </div>
+</section>
+
+
+<!-- ===========================================================
+     11. FOOTER
+=========================================================== -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+
+      <!-- Brand / About -->
+      <div class="footer-brand">
+        <div class="f-brand-logo">
+          <div class="f-logo-icon"><i class="fas fa-graduation-cap"></i></div>
+          <div>
+            <div class="f-lname">EduPath</div>
+            <div class="f-lsub">Coaching Centre</div>
+          </div>
+        </div>
+        <p>Empowering students since 2012 with expert coaching, personalized attention, and a results-driven approach to academic excellence.</p>
+        <div class="social-links">
+          <a href="#" class="slink" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="slink" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="slink" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="slink" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          <a href="#" class="slink" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="fcol">
+        <h4>Quick Links</h4>
+        <div class="flinks">
+          <a href="#home"><i class="fas fa-chevron-right"></i> Home</a>
+          <a href="#about"><i class="fas fa-chevron-right"></i> About Us</a>
+          <a href="#courses"><i class="fas fa-chevron-right"></i> Courses</a>
+          <a href="#results"><i class="fas fa-chevron-right"></i> Results</a>
+          <a href="#gallery"><i class="fas fa-chevron-right"></i> Gallery</a>
+          <a href="#contact"><i class="fas fa-chevron-right"></i> Contact</a>
+        </div>
+      </div>
+
+      <!-- Courses -->
+      <div class="fcol">
+        <h4>Our Courses</h4>
+        <div class="flinks">
+          <a href="#courses"><i class="fas fa-chevron-right"></i> Class 9 – 10</a>
+          <a href="#courses"><i class="fas fa-chevron-right"></i> Class 11 – 12</a>
+          <a href="#courses"><i class="fas fa-chevron-right"></i> NEET Preparation</a>
+          <a href="#courses"><i class="fas fa-chevron-right"></i> JEE Preparation</a>
+          <a href="#courses"><i class="fas fa-chevron-right"></i> Govt Exams</a>
+        </div>
+      </div>
+
+      <!-- Contact Details -->
+      <div class="fcol">
+        <h4>Contact Us</h4>
+        <div class="fcontact-items">
+          <div class="fci">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>123 Knowledge Lane, Near City Mall, Main Market, Your City – 400001</span>
+          </div>
+          <div class="fci">
+            <i class="fas fa-phone-alt"></i>
+            <span>+91 98765 43210<br>+91 91234 56789</span>
+          </div>
+          <div class="fci">
+            <i class="fas fa-envelope"></i>
+            <span>info@edupathcoaching.com</span>
+          </div>
+          <div class="fci">
+            <i class="fas fa-clock"></i>
+            <span>Mon–Sat: 7AM – 9PM<br>Sunday: 9AM – 1PM</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="footer-bottom">
+      <p>&copy; <span id="year"></span> EduPath Coaching Centre. All rights reserved.</p>
+      <div class="fb-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ===========================================================
+     WHATSAPP FLOATING BUTTON
+=========================================================== -->
+<!--
+  Replace 919876543210 with your WhatsApp number (country code + number, no spaces or +).
+  The text= parameter is the pre-filled message.
+-->
+<a
+  href="https://wa.me/919876543210?text=Hello!%20I%20want%20to%20enquire%20about%20admission%20at%20EduPath%20Coaching%20Centre."
+  class="wa-float"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Chat on WhatsApp"
+>
+  <i class="fab fa-whatsapp" aria-hidden="true"></i>
+  <span class="wa-tip">Chat on WhatsApp</span>
+</a>
+
+<!-- Back to Top button -->
+<button class="btt-btn" id="bttBtn" aria-label="Back to top">
+  <i class="fas fa-chevron-up" aria-hidden="true"></i>
+</button>
+
+
+<!-- ===========================================================
+     JAVASCRIPT
+=========================================================== -->
+<script>
+  /* ===========================================================
+     CONFIGURATION — REPLACE THESE VALUES
+  =========================================================== */
+
+  /**
+   * GOOGLE SHEETS INTEGRATION
+   * ─────────────────────────
+   * Step-by-step setup (takes ~5 minutes):
+   *
+   * 1. Open your Google Sheet (create a new one at sheets.google.com).
+   * 2. Go to: Extensions > Apps Script.
+   * 3. Delete the default code and paste this:
+   *
+   *    function doPost(e) {
+   *      const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+   *      const d = e.parameter;
+   *      sheet.appendRow([
+   *        new Date(), d.name, d.phone, d.email, d.class, d.message
+   *      ]);
+   *      return ContentService
+   *        .createTextOutput(JSON.stringify({ status: 'success' }))
+   *        .setMimeType(ContentService.MimeType.JSON);
+   *    }
+   *
+   * 4. Click Deploy > New deployment.
+   * 5. Type = Web App, Execute as = Me, Who has access = Anyone.
+   * 6. Click Deploy. Copy the Web App URL shown.
+   * 7. Paste it below as the value of GOOGLE_SCRIPT_URL.
+   */
+  const GOOGLE_SCRIPT_URL = 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE';
+
+
+  /* ===========================================================
+     DYNAMIC COPYRIGHT YEAR
+  =========================================================== */
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+
+  /* ===========================================================
+     NAVBAR — SCROLL BEHAVIOUR & ACTIVE LINK HIGHLIGHTING
+  =========================================================== */
+  const navbar    = document.getElementById('navbar');
+  const bttBtn    = document.getElementById('bttBtn');
+  const hamburger = document.getElementById('hamburger');
+  const mobileNav = document.getElementById('mobileNav');
+  const desktopLinks = document.querySelectorAll('.nav-links a:not(.nav-cta)');
+  const allSections  = document.querySelectorAll('section[id]');
+
+  window.addEventListener('scroll', () => {
+    const scrollY = window.scrollY;
+
+    /* Toggle scrolled class for navbar background */
+    navbar.classList.toggle('scrolled', scrollY > 50);
+
+    /* Show / hide back-to-top button */
+    bttBtn.classList.toggle('show', scrollY > 400);
+
+    /* Highlight active nav link based on current section */
+    let current = '';
+    allSections.forEach(sec => {
+      if (scrollY >= sec.offsetTop - 100) current = sec.id;
+    });
+    desktopLinks.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
+    });
+  });
+
+  /* Back to top */
+  bttBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+
+  /* ===========================================================
+     MOBILE HAMBURGER MENU
+  =========================================================== */
+  hamburger.addEventListener('click', () => {
+    const isOpen = mobileNav.classList.toggle('open');
+    hamburger.classList.toggle('open', isOpen);
+    hamburger.setAttribute('aria-expanded', isOpen);
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  });
+
+  function closeMobileNav() {
+    mobileNav.classList.remove('open');
+    hamburger.classList.remove('open');
+    hamburger.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
+
+  /* Close mobile nav if user clicks outside it */
+  document.addEventListener('click', e => {
+    if (!navbar.contains(e.target) && !mobileNav.contains(e.target)) {
+      closeMobileNav();
+    }
+  });
+
+
+  /* ===========================================================
+     SCROLL REVEAL ANIMATION (Intersection Observer)
+  =========================================================== */
+  const fadeObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        fadeObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade-in').forEach(el => fadeObserver.observe(el));
+
+
+  /* ===========================================================
+     ANIMATED NUMBER COUNTER
+  =========================================================== */
+  function animateCounter(el, target, suffix) {
+    let startTime = null;
+    const duration = 1800;
+    const step = timestamp => {
+      if (!startTime) startTime = timestamp;
+      const progress  = Math.min((timestamp - startTime) / duration, 1);
+      const eased     = 1 - Math.pow(1 - progress, 3); /* ease-out cubic */
+      el.textContent  = Math.floor(eased * target) + suffix;
+      if (progress < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  const counterObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el     = entry.target;
+        const target = parseInt(el.dataset.target, 10);
+        const suffix = el.dataset.suffix || '+';
+        animateCounter(el, target, suffix);
+        counterObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  document.querySelectorAll('[data-target]').forEach(el => counterObserver.observe(el));
+
+
+  /* ===========================================================
+     GALLERY LIGHTBOX
+  =========================================================== */
+  const lightbox = document.getElementById('lightbox');
+  const lbImg    = document.getElementById('lbImg');
+  const lbClose  = document.getElementById('lbClose');
+
+  document.querySelectorAll('.gitem').forEach(item => {
+    item.addEventListener('click', () => {
+      const img    = item.querySelector('img');
+      lbImg.src    = img.src;
+      lbImg.alt    = img.alt;
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+
+  function closeLightbox() {
+    lightbox.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  lbClose.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+
+  /* ===========================================================
+     CONTACT FORM — SUBMIT TO GOOGLE SHEETS
+  =========================================================== */
+  const contactForm = document.getElementById('contactForm');
+  const submitBtn   = document.getElementById('submitBtn');
+  const successMsg  = document.getElementById('form-success');
+  const errorMsg    = document.getElementById('form-error');
+  const errorText   = document.getElementById('error-text');
+
+  contactForm.addEventListener('submit', async e => {
+    e.preventDefault();
+
+    /* ── Validation ── */
+    const name  = contactForm.name.value.trim();
+    const phone = contactForm.phone.value.trim();
+    const cls   = contactForm.class.value;
+
+    if (!name || !phone || !cls) {
+      showError('Please fill in all required fields: Name, Phone, and Course.');
+      return;
+    }
+    if (!/^[\d\s\+\-]{7,15}$/.test(phone)) {
+      showError('Please enter a valid phone number (7–15 digits).');
+      return;
+    }
+
+    /* ── Show loading state ── */
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> <span>Sending…</span>';
+    successMsg.style.display = 'none';
+    errorMsg.style.display   = 'none';
+
+    /* ── Build payload ── */
+    const formData = new FormData();
+    formData.append('name',    name);
+    formData.append('phone',   phone);
+    formData.append('email',   contactForm.email.value.trim());
+    formData.append('class',   cls);
+    formData.append('message', contactForm.message.value.trim());
+
+    try {
+      if (GOOGLE_SCRIPT_URL === 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE') {
+        /*
+         * DEMO MODE:
+         * The Google Script URL has not been set yet.
+         * Simulate a successful submission so you can test the UI.
+         * Replace GOOGLE_SCRIPT_URL above with your real URL to enable live submissions.
+         */
+        await new Promise(r => setTimeout(r, 1200));
+        successMsg.style.display = 'flex';
+        contactForm.reset();
+      } else {
+        /* ── Live submission to Google Sheets ── */
+        const res = await fetch(GOOGLE_SCRIPT_URL, { method: 'POST', body: formData });
+        if (res.ok) {
+          successMsg.style.display = 'flex';
+          contactForm.reset();
+        } else {
+          throw new Error('Server responded with an error.');
+        }
+      }
+    } catch (err) {
+      showError('Submission failed. Please call us directly at +91 98765 43210.');
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> <span>Send Enquiry</span>';
+    }
+  });
+
+  function showError(msg) {
+    errorText.textContent    = msg;
+    errorMsg.style.display   = 'flex';
+    successMsg.style.display = 'none';
+  }
+
+  /* Hide feedback messages when user starts editing the form again */
+  contactForm.addEventListener('input', () => {
+    successMsg.style.display = 'none';
+    errorMsg.style.display   = 'none';
+  });
+
+
+  /* ===========================================================
+     SMOOTH SCROLL FOR ALL ANCHOR LINKS
+     (works alongside CSS scroll-behavior as a polyfill / offset fix)
+  =========================================================== */
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', e => {
+      const href   = anchor.getAttribute('href');
+      if (href === '#') return;
+      const target = document.querySelector(href);
+      if (!target) return;
+      e.preventDefault();
+      const navH   = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-h'), 10);
+      const offset = target.getBoundingClientRect().top + window.scrollY - navH;
+      window.scrollTo({ top: offset, behavior: 'smooth' });
+      /* Close mobile menu if open */
+      closeMobileNav();
+    });
+  });
+</script>
+
+</body>
+</html>
